@@ -1,0 +1,88 @@
+{
+    "app_name": "Sistema de Predicción Lotería Táchira",
+    "version": "2.1.0",
+    "database": {
+        "type": "postgresql",
+        "connection_string": "${POSTGRES_CONNECTION}",
+        "use_postgres": false,
+        "fallback_to_json": true
+    },
+    "api": {
+        "host": "0.0.0.0",
+        "port": 5000,
+        "debug": false,
+        "rate_limit": {
+            "enabled": true,
+            "requests_per_minute": 30
+        }
+    },
+    "security": {
+        "api_key_enabled": false,
+        "allowed_origins": [
+            "*"
+        ],
+        "max_input_length": 100
+    },
+    "prediction": {
+        "min_data_required": 10,
+        "top_variations": 5,
+        "confidence_threshold": 30,
+        "supported_digitos": [
+            1,
+            2,
+            3,
+            4
+        ]
+    },
+    "data": {
+        "storage_file": "data/lottery_data.json",
+        "backup_enabled": true,
+        "backup_interval_hours": 24,
+        "min_fecha": "2025-01-01"
+    },
+    "juegos": {
+        "tres_digitos": [
+            "Triple Táchira",
+            "Táchira",
+            "Molitón",
+            "Moliton",
+            "Triple A",
+            "Triple B",
+            "Triple + Signo",
+            "Triple Signo",
+            "El Arrimao",
+            "Arrimao",
+            "El Pegadito",
+            "Pegadito",
+            "Triple Facil",
+            "Triple Fácil",
+            "Táchira Zodiacal",
+            "Zodiacal",
+            "Triple Popular",
+            "Popular",
+            "Terminal",
+            "Cachito",
+            "Triple",
+            "Triple A+B",
+            "Ñapa Gana",
+            "Ñapa",
+            "Triple Gana"
+        ],
+        "cuatro_digitos": [
+            "Super Gana",
+            "Super Gana Signo"
+        ]
+    },
+    "logging": {
+        "level": "INFO",
+        "file": "logs/app.log",
+        "max_size_mb": 10
+    },
+    "docker": {
+        "postgres_host": "db",
+        "postgres_port": 5432,
+        "postgres_user": "lottery_user",
+        "postgres_password": "lottery_pass",
+        "postgres_db": "lottery_db"
+    }
+}

@@ -1,0 +1,85 @@
+version: '3.8'
+
+services:
+  # Base de datos PostgreSQL para la aplicación de lotería
+  db:
+    image: postgres:15-alpine
+    container_name: lottery_db
+    restart: always
+    environment:
+      - POSTGRES_USER=lottery_user
+      - POSTGRES_PASSWORD=lottery_pass
+      - POSTGRES_DB=lottery_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U lottery_user -d lottery_db" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - lottery_network
+
+  # API REST de la aplicación de lotería
+  api:
+    build: .
+    container_name: lottery_api
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - USE_POSTGRES=true
+      - POSTGRES_CONNECTION=postgresql://lottery_user:lottery_pass@db:5432/lottery_db
+      - STORAGE_FILE=/app/data/lottery_data.json
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - lottery_network
+
+  # n8n para automatización (opcional)
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: lottery_n8n
+    restart: always
+    environment:
+      - DB_TYPE=postgresdb
+      - DB_POSTGRESDB_DATABASE=lottery_db
+      - DB_POSTGRESDB_HOST=db
+      - DB_POSTGRESDB_PORT=5432
+      - DB_POSTGRESDB_USER=lottery_user
+      - DB_POSTGRESDB_PASSWORD=lottery_pass
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=admin123
+      - N8N_HOST=0.0.0.0
+      - N8N_PORT=5678
+      - WEBHOOK_URL=http://localhost:5678
+    ports:
+      - "5678:5678"
+    links:
+      - db
+      - api
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - n8n_data:/home/node/.n8n
+    networks:
+      - lottery_network
+
+volumes:
+  postgres_data:
+  n8n_data:
+
+
+networks:
+  lottery_network:
+    driver: bridge

@@ -1,0 +1,24 @@
+# ==================== REQUISITOS DEL SISTEMA ====================
+# Sistema de Predicción de Lotería Táchira v2.0
+# Compatible con n8n y PostgreSQL
+
+# Core
+pandas>=2.0.0
+
+# API REST
+flask>=3.0.0
+flask-cors>=4.0.0
+flask-limiter>=3.5.0
+
+# Base de datos PostgreSQL
+psycopg2-binary>=2.9.9
+sqlalchemy>=2.0.0
+
+# Opcional: Servidor de producción
+gunicorn>=21.0.0
+waitress>=2.1.0
+
+# Opcional: Scraping (futuro)
+# requests>=2.31.0
+# beautifulsoup4>=4.12.0
+# lxml>=4.9.0
