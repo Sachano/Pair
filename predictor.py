@@ -43,9 +43,10 @@ class LotteryPredictor:
         length = self._get_numero_length(juego)
         return str(numero).zfill(length)
     
-    def predecir(self, juego: str, fecha: str, hora: Optional[str] = None, top_n: int = 5) -> Dict:
+    def predecir(self, juego: str, fecha: str, hora: Optional[str] = None, top_n: int = 4) -> Dict:
         """
         Realiza una predicción para un juego, fecha y hora específicos.
+        Versión mejorada con 4 opciones separadas por categorías.
         """
         # Recargar datos para asegurar que tenemos lo último
         self.data = self.data_manager.load_data()
@@ -65,6 +66,14 @@ class LotteryPredictor:
                 "fecha": fecha
             }
         
+        # Convertir fecha a datetime para análisis
+        filtro = filtro.copy()
+        filtro['fecha_dt'] = pd.to_datetime(filtro['fecha'], errors='coerce')
+        filtro['dia_semana'] = filtro['fecha_dt'].dt.day_name()
+        
+        # Calcular días únicos en los datos
+        dias_unicos = filtro['fecha_dt'].dt.date.nunique()
+        
         # Filtro opcional por hora
         if hora:
             filtro_hora = filtro[filtro["hora"].str.contains(hora, case=False, na=False)] if "hora" in filtro.columns else pd.DataFrame()
@@ -77,15 +86,33 @@ class LotteryPredictor:
         # Asegurar que los números tengan la longitud correcta para el análisis
         numeros = filtro["numero"].astype(str).str.zfill(numero_length)
         
-        # 1. Análisis de Calientes (Más frecuentes)
-        calientes = numeros.value_counts().head(5).index.tolist()
+        # 1. Análisis de Calientes (Más frecuentes) - TOP 4
+        calientes_df = numeros.value_counts().head(4)
+        calientes = []
+        for num, count in calientes_df.items():
+            # Obtener días y horas para este número
+            dias_horas = self._obtener_dias_horas_numero(filtro, num, numero_length)
+            calientes.append({
+                "numero": num,
+                "veces": int(count),
+                "dias": dias_horas["dias"],
+                "horas": dias_horas["horas"]
+            })
         
-        # 2. Análisis de Fríos (Menos frecuentes)
-        frios = numeros.value_counts().tail(5).index.tolist()
+        # 2. Análisis de Fríos (Menos frecuentes) - TOP 4
+        frios_df = numeros.value_counts().tail(4)
+        frios = []
+        for num, count in frios_df.items():
+            dias_horas = self._obtener_dias_horas_numero(filtro, num, numero_length)
+            frios.append({
+                "numero": num,
+                "veces": int(count),
+                "dias": dias_horas["dias"],
+                "horas": dias_horas["horas"]
+            })
 
         # 3. Análisis por Posición
         posiciones = {}
-        # Solo analizar hasta la longitud definida para este juego
         for i in range(min(numero_length, 4)): 
             try:
                 pos_data = numeros.str[i].value_counts(normalize=True) * 100
@@ -102,20 +129,17 @@ class LotteryPredictor:
                 numero_predicho += str(digito_mas_frecuente)
                 prob_posiciones.append(pos_dict[digito_mas_frecuente])
             else:
-                # Si no hay datos para esa posición, usar un dígito aleatorio
-                # NOTA: Esto es un fallback cuando hay datos insuficientes para el análisis
-                # En producción, se debería requerir un mínimo de datos históricos
                 numero_predicho += str(random.randint(0, 9))
                 prob_posiciones.append(10.0)
         
         prob_promedio = sum(prob_posiciones) / len(prob_posiciones) if prob_posiciones else 0
         
-        # 4. Generar Aproximados
-        aproximados = self._generar_aproximados(numero_predicho, numero_length)
+        # 4. Generar Próximos (aproximados +1 y -1)
+        proximos = self._generar_proximos_mejorados(numero_predicho, numero_length, filtro)
         
-        # 5. Generar Variaciones
+        # 5. Generar Variaciones - TOP 4
         variaciones = self._generar_variaciones(
-            numero_predicho, top_n, prob_promedio, numero_length
+            numero_predicho, 4, prob_promedio, numero_length
         )
         
         # Día de la semana
@@ -135,19 +159,61 @@ class LotteryPredictor:
             "fecha": fecha,
             "hora": hora or "Cualquier hora",
             "dia_semana": dia_semana,
+            "datos_dias": dias_unicos,
             "prediccion": {
                 "numero_principal": numero_predicho,
                 "probabilidad": round(prob_promedio, 2),
-                "aproximados": aproximados,
                 "datos_utilizados": total_disponible,
-                "variaciones": variaciones,
+                # Categorías separadas
                 "calientes": calientes,
-                "frios": frios
+                "frios": frios,
+                "proximos": proximos,
+                "variaciones": variaciones
             },
             "recomendaciones": self._generar_recomendaciones(
                 numero_predicho, variaciones, prob_promedio
             )
         }
+    
+    def _obtener_dias_horas_numero(self, df: pd.DataFrame, numero: str, length: int) -> Dict:
+        """Obtiene los días y horas asociados a un número específico."""
+        num_original = numero.lstrip('0') if numero.lstrip('0') else '0'
+        filtro_num = df[df["numero"].astype(str).str.zfill(length) == numero]
+        
+        # Días de la semana
+        dias_map = {
+            "Monday": "Lunes", "Tuesday": "Martes", "Wednesday": "Miércoles",
+            "Thursday": "Jueves", "Friday": "Viernes", "Saturday": "Sábado", "Sunday": "Domingo"
+        }
+        dias = filtro_num['dia_semana'].value_counts().to_dict()
+        dias = {dias_map.get(d, d): int(c) for d, c in dias.items()}
+        
+        # Horas
+        horas = filtro_num['hora'].value_counts().to_dict() if 'hora' in filtro_num.columns else {}
+        horas = {str(h): int(c) for h, c in horas.items()}
+        
+        return {"dias": dias, "horas": horas}
+    
+    def _generar_proximos_mejorados(self, numero: str, length: int, df: pd.DataFrame) -> List[Dict]:
+        """Genera números próximos con información de días y horas."""
+        proximos = []
+        try:
+            num_int = int(numero)
+            max_val = 10**length
+            
+            for offset in [-2, -1, 1, 2]:
+                num_prox = (num_int + offset) % max_val
+                num_str = str(num_prox).zfill(length)
+                dias_horas = self._obtener_dias_horas_numero(df, num_str, length)
+                proximos.append({
+                    "numero": num_str,
+                    "desplazamiento": offset,
+                    "dias": dias_horas["dias"],
+                    "horas": dias_horas["horas"]
+                })
+        except:
+            pass
+        return proximos
 
     def _generar_aproximados(self, numero: str, length: int) -> List[str]:
         try:

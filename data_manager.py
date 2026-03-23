@@ -7,7 +7,7 @@ Soporta PostgreSQL y JSON local.
 import json
 import os
 import shutil
-from datetime import datetime
+from datetime import datetime, date
 from typing import List, Dict, Optional
 from pathlib import Path
 import pandas as pd

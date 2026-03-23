@@ -33,7 +33,7 @@ def predict():
     juego = data.get("juego")
     fecha = data.get("fecha")
     hora = data.get("hora")
-    top_n = data.get("top_n", 5)
+    top_n = data.get("top_n", 4)  # Por defecto 4 ahora
     
     if not juego or not fecha:
         return jsonify({"success": False, "error": "Juego and Fecha are required"}), 400
@@ -53,10 +53,10 @@ def predict():
     if top_n is not None:
         try:
             top_n = int(top_n)
-            if top_n < 1 or top_n > 20:
-                top_n = 5
+            if top_n < 1 or top_n > 10:
+                top_n = 4
         except (ValueError, TypeError):
-            top_n = 5
+            top_n = 4
         
     result = predictor.predecir(
         juego=juego_result.sanitized_value,
@@ -68,6 +68,55 @@ def predict():
     if not result["success"]:
         return jsonify(result), 404
         
+    return jsonify(result)
+
+
+@app.route("/predict/enhanced", methods=["POST"])
+def predict_enhanced():
+    """
+    Endpoint mejorado que devuelve las 4 mejores opciones separadas por categorías.
+    Cada número incluye información de los días y horas donde ha salido.
+    """
+    data = request.json
+    if not data:
+        return jsonify({"success": False, "error": "No data provided"}), 400
+    
+    juego = data.get("juego")
+    fecha = data.get("fecha")
+    hora = data.get("hora")
+    
+    if not juego or not fecha:
+        return jsonify({"success": False, "error": "Juego and Fecha are required"}), 400
+    
+    # Validar juego
+    juego_result = InputValidator.validate_juego(juego)
+    if not juego_result.is_valid:
+        return jsonify({"success": False, "error": juego_result.error_message}), 400
+    
+    # Validar fecha
+    fecha_result = InputValidator.validate_date(fecha)
+    if not fecha_result.is_valid:
+        return jsonify({"success": False, "error": fecha_result.error_message}), 400
+    
+    if hora:
+        hora = InputValidator.sanitize_string(hora, 20)
+    
+    # Usar siempre 4 para el endpoint mejorado
+    result = predictor.predecir(
+        juego=juego_result.sanitized_value,
+        fecha=fecha_result.sanitized_value,
+        hora=hora,
+        top_n=4
+    )
+    
+    if not result["success"]:
+        return jsonify(result), 404
+    
+    # Verificar si hay suficientes datos (mínimo 5 días)
+    dias_datos = result.get("datos_dias", 0)
+    if dias_datos < 5:
+        result["warning"] = f"Solo hay datos de {dias_datos} días. Se recomienda al menos 5 días para mejores predicciones."
+    
     return jsonify(result)
 
 @app.route("/stats/<juego>", methods=["GET"])

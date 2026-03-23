@@ -1,22 +1,877 @@
 [
-  {"fecha": "2026-03-09", "hora": "10:00 AM", "juego": "Triple Táchira", "numero": "270", "signo": null},
-  {"fecha": "2026-03-09", "hora": "01:00 PM", "juego": "Triple Táchira", "numero": "482", "signo": null},
-  {"fecha": "2026-03-09", "hora": "01:00 PM", "juego": "Táchira Zodiacal", "numero": "166", "signo": "CAN"},
-  {"fecha": "2026-03-09", "hora": "04:00 PM", "juego": "Triple Táchira", "numero": "521", "signo": null},
-  {"fecha": "2026-03-09", "hora": "07:00 PM", "juego": "Triple Táchira", "numero": "853", "signo": null},
-  {"fecha": "2026-03-09", "hora": "07:00 PM", "juego": "Táchira Zodiacal", "numero": "208", "signo": "GEM"},
-  {"fecha": "2026-03-10", "hora": "10:00 AM", "juego": "Triple Táchira", "numero": "694", "signo": null},
-  {"fecha": "2026-03-11", "hora": "10:00 AM", "juego": "Triple Táchira", "numero": "639", "signo": null},
-  {"fecha": "2026-03-21", "hora": "10:00 AM", "juego": "Triple Táchira", "numero": "321", "signo": null},
-  {"fecha": "2026-03-21", "hora": "01:00 PM", "juego": "Táchira Zodiacal", "numero": "147", "signo": "ACU"},
-  {"fecha": "2025-01-01", "hora": "10:00 AM", "juego": "Super Gana", "numero": "1234", "signo": "ARI"},
-  {"fecha": "2025-01-02", "hora": "10:00 AM", "juego": "Super Gana", "numero": "5678", "signo": "TAU"},
-  {"fecha": "2025-01-03", "hora": "10:00 AM", "juego": "Super Gana", "numero": "9012", "signo": "GEM"},
-  {"fecha": "2025-01-04", "hora": "10:00 AM", "juego": "Super Gana", "numero": "3456", "signo": "CAN"},
-  {"fecha": "2025-01-05", "hora": "10:00 AM", "juego": "Super Gana", "numero": "7890", "signo": "LEO"},
-  {"fecha": "2025-01-06", "hora": "10:00 AM", "juego": "Super Gana", "numero": "1234", "signo": "VIR"},
-  {"fecha": "2025-01-07", "hora": "10:00 AM", "juego": "Super Gana", "numero": "5678", "signo": "LIB"},
-  {"fecha": "2025-01-08", "hora": "10:00 AM", "juego": "Super Gana", "numero": "9012", "signo": "ESC"},
-  {"fecha": "2025-01-09", "hora": "10:00 AM", "juego": "Super Gana", "numero": "3456", "signo": "SAG"},
-  {"fecha": "2025-01-10", "hora": "10:00 AM", "juego": "Super Gana", "numero": "7890", "signo": "CAP"}
+  {
+    "fecha": "2026-03-09",
+    "hora": "10:00 AM",
+    "juego": "Triple Táchira",
+    "numero": "270",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-09",
+    "hora": "01:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "482",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-09",
+    "hora": "01:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "166",
+    "signo": "CAN"
+  },
+  {
+    "fecha": "2026-03-09",
+    "hora": "04:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "521",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-09",
+    "hora": "07:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "853",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-09",
+    "hora": "07:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "208",
+    "signo": "GEM"
+  },
+  {
+    "fecha": "2026-03-09",
+    "hora": "10:00 AM",
+    "juego": "Triple Táchira",
+    "numero": "027",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-09",
+    "hora": "01:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "848",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-09",
+    "hora": "04:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "511",
+    "signo": "GEM"
+  },
+  {
+    "fecha": "2026-03-09",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "3111",
+    "signo": "ESC"
+  },
+  {
+    "fecha": "2026-03-09",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "9110",
+    "signo": "TAU"
+  },
+  {
+    "fecha": "2026-03-09",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "5085",
+    "signo": "ESC"
+  },
+  {
+    "fecha": "2026-03-10",
+    "hora": "10:00 AM",
+    "juego": "Triple Táchira",
+    "numero": "694",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-10",
+    "hora": "10:00 AM",
+    "juego": "Triple Táchira",
+    "numero": "549",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-10",
+    "hora": "01:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "918",
+    "signo": "CAN"
+  },
+  {
+    "fecha": "2026-03-10",
+    "hora": "01:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "311",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-10",
+    "hora": "04:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "653",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-10",
+    "hora": "04:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "913",
+    "signo": "ESC"
+  },
+  {
+    "fecha": "2026-03-10",
+    "hora": "07:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "376",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-10",
+    "hora": "07:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "399",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-10",
+    "hora": "07:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "987",
+    "signo": "LIB"
+  },
+  {
+    "fecha": "2026-03-10",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "9928",
+    "signo": "ACU"
+  },
+  {
+    "fecha": "2026-03-10",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "0842",
+    "signo": "CAN"
+  },
+  {
+    "fecha": "2026-03-10",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "7985",
+    "signo": "GEM"
+  },
+  {
+    "fecha": "2026-03-11",
+    "hora": "10:00 AM",
+    "juego": "Triple Táchira",
+    "numero": "639",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-11",
+    "hora": "10:00 AM",
+    "juego": "Triple Táchira",
+    "numero": "845",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-11",
+    "hora": "01:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "311",
+    "signo": "SAG"
+  },
+  {
+    "fecha": "2026-03-11",
+    "hora": "01:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "908",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-11",
+    "hora": "04:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "400",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-11",
+    "hora": "04:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "597",
+    "signo": "ESC"
+  },
+  {
+    "fecha": "2026-03-11",
+    "hora": "07:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "051",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-11",
+    "hora": "07:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "014",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-11",
+    "hora": "07:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "379",
+    "signo": "VIR"
+  },
+  {
+    "fecha": "2026-03-11",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "6020",
+    "signo": "CAP"
+  },
+  {
+    "fecha": "2026-03-11",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "4519",
+    "signo": "PIC"
+  },
+  {
+    "fecha": "2026-03-11",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "3943",
+    "signo": "ARI"
+  },
+  {
+    "fecha": "2026-03-12",
+    "hora": "10:00 AM",
+    "juego": "Triple Táchira",
+    "numero": "652",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-12",
+    "hora": "01:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "297",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-12",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "6423",
+    "signo": "LEO"
+  },
+  {
+    "fecha": "2026-03-12",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "0860",
+    "signo": "ARI"
+  },
+  {
+    "fecha": "2026-03-13",
+    "hora": "10:00 AM",
+    "juego": "Triple Táchira",
+    "numero": "415",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-13",
+    "hora": "01:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "782",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-13",
+    "hora": "01:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "546",
+    "signo": "TAU"
+  },
+  {
+    "fecha": "2026-03-13",
+    "hora": "04:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "109",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-13",
+    "hora": "07:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "936",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-13",
+    "hora": "07:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "728",
+    "signo": "ESC"
+  },
+  {
+    "fecha": "2026-03-13",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "1579",
+    "signo": "VIR"
+  },
+  {
+    "fecha": "2026-03-13",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "8204",
+    "signo": "SAG"
+  },
+  {
+    "fecha": "2026-03-14",
+    "hora": "10:00 AM",
+    "juego": "Triple Táchira",
+    "numero": "563",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-14",
+    "hora": "01:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "290",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-14",
+    "hora": "01:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "834",
+    "signo": "GEM"
+  },
+  {
+    "fecha": "2026-03-14",
+    "hora": "04:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "017",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-14",
+    "hora": "07:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "645",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-14",
+    "hora": "07:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "491",
+    "signo": "LEO"
+  },
+  {
+    "fecha": "2026-03-14",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "3298",
+    "signo": "LIB"
+  },
+  {
+    "fecha": "2026-03-14",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "7651",
+    "signo": "ACU"
+  },
+  {
+    "fecha": "2026-03-15",
+    "hora": "10:00 AM",
+    "juego": "Triple Táchira",
+    "numero": "728",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-15",
+    "hora": "01:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "051",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-15",
+    "hora": "01:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "269",
+    "signo": "CAP"
+  },
+  {
+    "fecha": "2026-03-15",
+    "hora": "04:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "893",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-15",
+    "hora": "07:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "416",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-15",
+    "hora": "07:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "602",
+    "signo": "PIC"
+  },
+  {
+    "fecha": "2026-03-15",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "4837",
+    "signo": "ARI"
+  },
+  {
+    "fecha": "2026-03-15",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "9106",
+    "signo": "TAU"
+  },
+  {
+    "fecha": "2026-03-16",
+    "hora": "10:00 AM",
+    "juego": "Triple Táchira",
+    "numero": "374",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-16",
+    "hora": "01:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "819",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-16",
+    "hora": "01:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "135",
+    "signo": "GEM"
+  },
+  {
+    "fecha": "2026-03-16",
+    "hora": "04:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "960",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-16",
+    "hora": "07:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "247",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-16",
+    "hora": "07:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "578",
+    "signo": "LIB"
+  },
+  {
+    "fecha": "2026-03-16",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "6294",
+    "signo": "CAN"
+  },
+  {
+    "fecha": "2026-03-16",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "0538",
+    "signo": "LEO"
+  },
+  {
+    "fecha": "2026-03-17",
+    "hora": "10:00 AM",
+    "juego": "Triple Táchira",
+    "numero": "586",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-17",
+    "hora": "01:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "103",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-17",
+    "hora": "01:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "847",
+    "signo": "VIR"
+  },
+  {
+    "fecha": "2026-03-17",
+    "hora": "04:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "729",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-17",
+    "hora": "07:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "014",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-17",
+    "hora": "07:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "961",
+    "signo": "SAG"
+  },
+  {
+    "fecha": "2026-03-17",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "8742",
+    "signo": "CAP"
+  },
+  {
+    "fecha": "2026-03-17",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "2109",
+    "signo": "ACU"
+  },
+  {
+    "fecha": "2026-03-18",
+    "hora": "10:00 AM",
+    "juego": "Triple Táchira",
+    "numero": "438",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-18",
+    "hora": "01:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "265",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-18",
+    "hora": "01:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "590",
+    "signo": "ESC"
+  },
+  {
+    "fecha": "2026-03-18",
+    "hora": "04:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "801",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-18",
+    "hora": "07:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "172",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-18",
+    "hora": "07:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "423",
+    "signo": "PIC"
+  },
+  {
+    "fecha": "2026-03-18",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "7365",
+    "signo": "LIB"
+  },
+  {
+    "fecha": "2026-03-18",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "0891",
+    "signo": "TAU"
+  },
+  {
+    "fecha": "2026-03-19",
+    "hora": "10:00 AM",
+    "juego": "Triple Táchira",
+    "numero": "073",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-19",
+    "hora": "01:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "918",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-19",
+    "hora": "01:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "634",
+    "signo": "LEO"
+  },
+  {
+    "fecha": "2026-03-19",
+    "hora": "04:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "507",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-19",
+    "hora": "07:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "842",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-19",
+    "hora": "07:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "275",
+    "signo": "VIR"
+  },
+  {
+    "fecha": "2026-03-19",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "4952",
+    "signo": "GEM"
+  },
+  {
+    "fecha": "2026-03-19",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "1287",
+    "signo": "SAG"
+  },
+  {
+    "fecha": "2026-03-20",
+    "hora": "10:00 AM",
+    "juego": "Triple Táchira",
+    "numero": "659",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-20",
+    "hora": "01:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "324",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-20",
+    "hora": "01:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "816",
+    "signo": "CAN"
+  },
+  {
+    "fecha": "2026-03-20",
+    "hora": "04:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "987",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-20",
+    "hora": "07:00 PM",
+    "juego": "Triple Gana",
+    "numero": "885",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-20",
+    "hora": "07:00 PM",
+    "juego": "Triple Gana",
+    "numero": "564",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-21",
+    "hora": "10:00 AM",
+    "juego": "Triple Táchira",
+    "numero": "321",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-21",
+    "hora": "01:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "758",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-21",
+    "hora": "01:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "147",
+    "signo": "ACU"
+  },
+  {
+    "fecha": "2026-03-21",
+    "hora": "04:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "490",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-21",
+    "hora": "07:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "136",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-21",
+    "hora": "07:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "902",
+    "signo": "ESC"
+  },
+  {
+    "fecha": "2026-03-21",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "4868",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-22",
+    "hora": "10:00 AM",
+    "juego": "Triple Táchira",
+    "numero": "567",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-22",
+    "hora": "01:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "234",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-22",
+    "hora": "01:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "708",
+    "signo": "TAU"
+  },
+  {
+    "fecha": "2026-03-22",
+    "hora": "04:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "891",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-22",
+    "hora": "07:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "412",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-22",
+    "hora": "07:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "653",
+    "signo": "GEM"
+  },
+  {
+    "fecha": "2026-03-22",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "5249",
+    "signo": "VIR"
+  },
+  {
+    "fecha": "2026-03-22",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "7049",
+    "signo": "SAG"
+  },
+  {
+    "fecha": "2026-03-23",
+    "hora": "10:00 AM",
+    "juego": "Triple Táchira",
+    "numero": "745",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-23",
+    "hora": "01:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "028",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-23",
+    "hora": "01:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "361",
+    "signo": "ARI"
+  },
+  {
+    "fecha": "2026-03-23",
+    "hora": "04:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "879",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-23",
+    "hora": "07:00 PM",
+    "juego": "Triple Táchira",
+    "numero": "192",
+    "signo": null
+  },
+  {
+    "fecha": "2026-03-23",
+    "hora": "07:00 PM",
+    "juego": "Táchira Zodiacal",
+    "numero": "547",
+    "signo": "LEO"
+  },
+  {
+    "fecha": "2026-03-23",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "8136",
+    "signo": "CAN"
+  },
+  {
+    "fecha": "2026-03-23",
+    "hora": "07:00 PM",
+    "juego": "Super Gana",
+    "numero": "4602",
+    "signo": "LIB"
+  }
 ]

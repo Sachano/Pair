@@ -1,5 +1,16 @@
 # 🎰 Sistema de Predicción Lotería Táchira v2.1
 
+> ⚠️ **AVISO IMPORTANTE - PROTOTIPO BETA**
+> 
+> Este proyecto es un **prototipo en versión muy beta**. 
+> 
+> - **NO es exacto** - Las predicciones NO garantizan ningún resultado
+> - **Se aproxima bastante** - Utiliza análisis estadístico histórico para sugerir números basándose en patrones
+> - **Uso educativo** - Este sistema debe usarse solo con fines educativos y de entretenimiento
+> - **Sin garantías** - Los creadores no asumen responsabilidad por cualquier uso indebido o pérdidas financieras
+
+---
+
 Sistema mejorado, seguro y optimizado para predicción de lotería. Compatible con n8n y PostgreSQL.
 
 ## 📁 Estructura del Proyecto
@@ -71,18 +82,17 @@ El sistema incluye **datos históricos desde el 01/01/2025** con más de **400+ 
 | Método | Endpoint | Descripción |
 |--------|----------|-------------|
 | GET | `/` | Información de la API |
-| GET | `/api/health` | Verificar estado |
-| GET | `/api/juegos` | Listar juegos disponibles |
-| GET | `/api/stats` | Obtener estadísticas |
-| POST | `/api/predict` | Realizar predicción |
-| GET | `/api/data` | Obtener datos |
-| POST | `/api/data` | Agregar nuevos registros |
-| POST | `/api/backup` | Crear respaldo |
+| GET | `/juegos` | Listar juegos disponibles |
+| GET | `/stats/<juego>` | Obtener estadísticas de un juego |
+| POST | `/predict` | Realizar predicción |
+| POST | `/predict/enhanced` | Predicción mejorada con más detalles |
+| GET | `/data` | Obtener todos los datos |
+| POST | `/data` | Agregar nuevos registros |
 
 ### Ejemplo de uso con n8n:
 
 ```json
-// POST /api/predict
+// POST /predict
 {
     "juego": "Triple Táchira",
     "fecha": "2026-03-22",
@@ -94,16 +104,18 @@ El sistema incluye **datos históricos desde el 01/01/2025** con más de **400+ 
 ```json
 {
     "success": true,
-    "data": {
-        "juego": "Triple Táchira",
-        "prediccion": {
-            "numero_principal": "123",
-            "probabilidad": 35.5,
-            "variaciones": [
-                {"numero": "123", "probabilidad": 35.5},
-                {"numero": "145", "probabilidad": 28.0}
-            ]
-        }
+    "juego": "Triple Táchira",
+    "fecha": "2026-03-22",
+    "dia_semana": "Domingo",
+    "datos_dias": 15,
+    "prediccion": {
+        "numero_principal": "123",
+        "probabilidad": 35.5,
+        "datos_utilizados": 45,
+        "calientes": [...],
+        "frios": [...],
+        "proximos": [...],
+        "variaciones": [...]
     }
 }
 ```
@@ -141,7 +153,7 @@ Servicios incluidos:
 ### Puertos:
 - API: `5000`
 - PostgreSQL: `5432`
-- n8n: `5678`
+- n8n: `5678` (usuario: admin, contraseña: admin123)
 
 ## 📊 Configuración
 
@@ -153,6 +165,16 @@ Editar `config.json` para ajustar:
 
 ---
 
-**Versión:** 2.1.0  
+## ⚠️ DISCLAIMER
+
+Este software es un **prototipo experimental**. Las predicciones se basan únicamente en análisis estadístico de datos históricos y **NO garantizan ningún resultado**.
+
+El uso de este sistema para apuestas o juegos de azar es responsabilidad exclusiva del usuario. Los creadores no se hacen responsables de pérdidas económicas o cualquier otro daño derivado del uso de este software.
+
+**Este proyecto es solo para fines educativos y de entretenimiento.**
+
+---
+
+**Versión:** 2.1.0 (Beta)  
 **Desarrollado por:** Grok & Sachano  
 **Compatible con:** n8n, Python 3.8+, Docker, PostgreSQL
